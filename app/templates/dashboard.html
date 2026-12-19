@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Espace personnel{% endblock %}{% block content %}
+<section class="hero"><div><span class="eyebrow">ESPACE PERSONNEL · CHIFFREMENT ACTIF</span><h1>Mes notes confidentielles</h1><p>Chaque contenu est chiffré avant stockage. L'accès est limité au propriétaire.</p></div><div class="stat"><strong>{{ count }}</strong><span>notes protégées</span></div></section>
+<div class="columns"><section class="panel"><div class="section-heading"><h2>Nouvelle note</h2><span class="pill green">AES-256-GCM</span></div>
+<form action="/notes" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Titre<input type="text" name="title" placeholder="Ex. Plan de continuité" required maxlength="100"></label><label>Contenu confidentiel<textarea name="body" rows="6" maxlength="5000" placeholder="Cette information sera chiffrée côté serveur..." required></textarea></label><button class="btn primary" type="submit">Chiffrer et enregistrer</button></form>
+<div class="security-note"><b>Protection active</b><p>Nonce aléatoire unique, chiffrement authentifié AES-GCM et contrôle de propriété côté serveur.</p></div></section>
+<section class="panel"><div class="section-heading"><h2>Notes enregistrées</h2><span class="pill">Accès propriétaire</span></div>
+{% if notes %}<div class="note-list">{% for note in notes %}<article class="note"><div class="note-head"><h3>{{ note.title }}</h3>{% if note.integrity_ok %}<span class="pill green">Déchiffrement OK</span>{% else %}<span class="pill red">Intégrité invalide</span>{% endif %}</div><p>{{ note.body }}</p><div class="note-meta"><small>#{{ note.id }} · {{ note.created_at }}</small>{% if note.integrity_ok %}<a href="/notes/{{ note.id }}/export">Exporter + HMAC</a>{% endif %}</div></article>{% endfor %}</div>
+{% else %}<div class="empty">Aucune note pour le moment. Ajoutez-en une à gauche.</div>{% endif %}</section></div>
+{% endblock %}

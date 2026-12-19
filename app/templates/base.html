@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SecureVault{% endblock %} · Protection des données</title>
+<link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}"></head>
+<body>
+<header class="topbar"><div class="container top-flex"><a href="/" class="brand"><span class="brand-mark">SV</span><span>SecureVault<small>Contrôle d'accès & cryptographie</small></span></a>
+<nav>{% if user %}<span class="identity"><span class="status-dot"></span>{{ user.username }} · {{ 'Administrateur' if user.role=='admin' else 'Utilisateur' }}</span><a href="/dashboard">Mes notes</a><a href="/integrity">Vérifier HMAC</a>{% if user.role == 'admin' %}<a href="/admin">Administration</a>{% endif %}<form action="/logout" method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="nav-logout" type="submit">Déconnexion</button></form>{% else %}<a href="/login">Connexion</a><a href="/register" class="nav-pill">Inscription</a>{% endif %}</nav></div></header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer class="container footer"><span>SecureVault</span><span>Application pédagogique locale · Aucun accès distant exposé par défaut</span></footer>
+</body></html>

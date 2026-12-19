@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Connexion{% endblock %}{% block content %}
+<div class="auth-layout"><section class="intro"><span class="eyebrow">APPLICATION DE SÉCURITÉ</span><h1>Vos données, sous<br><em>contrôle.</em></h1><p>Authentification forte, contrôle d'accès côté serveur et chiffrement des notes confidentielles.</p>
+<div class="features"><div><b>01</b><span>Mot de passe haché avec Argon2id</span></div><div><b>02</b><span>Session HTTP-only et protection CSRF</span></div><div><b>03</b><span>Notes chiffrées en AES-256-GCM</span></div></div></section>
+<section class="panel auth-panel"><div class="panel-header"><span class="eyebrow">ESPACE SÉCURISÉ</span><h2>Se connecter</h2><p>Accédez à votre espace personnel.</p></div>
+{% if error %}<div class="alert danger" role="alert">{{ error }}</div>{% endif %}
+{% if notice %}<div class="alert success">{{ notice }}</div>{% endif %}
+<form action="/login" method="post" autocomplete="on"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Identifiant<input name="username" type="text" placeholder="ex. analyste01" required minlength="3" maxlength="30" autocomplete="username"></label>
+<label>Mot de passe<input name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe"></label><button type="submit" class="btn primary wide">Accéder à SecureVault</button></form>
+<p class="form-foot">Vous n'avez pas de compte ? <a href="/register">Créer un compte</a></p></section></div>
+{% endblock %}
